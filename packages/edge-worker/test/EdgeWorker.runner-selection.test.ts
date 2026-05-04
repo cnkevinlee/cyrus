@@ -1015,6 +1015,24 @@ Issue: {{issue_identifier}}`;
 	});
 
 	describe("Session Continuation Model Override Validation", () => {
+		it("should route Codex_todo label to codex runner", () => {
+			const runnerSelection = (
+				edgeWorker as any
+			).runnerSelectionService.determineRunnerSelection(["Codex_todo"]);
+
+			expect(runnerSelection.runnerType).toBe("codex");
+			expect(runnerSelection.modelOverride).toBe("gpt-5.3-codex");
+		});
+
+		it("should route CC_todo label to claude runner", () => {
+			const runnerSelection = (
+				edgeWorker as any
+			).runnerSelectionService.determineRunnerSelection(["CC_todo"]);
+
+			expect(runnerSelection.runnerType).toBe("claude");
+			expect(runnerSelection.modelOverride).toBe("opus");
+		});
+
 		it("should detect and warn about cross-runner model override (opus on gemini session)", () => {
 			// Arrange
 			const labels = ["opus"]; // Claude model label

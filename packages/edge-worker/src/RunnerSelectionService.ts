@@ -221,6 +221,8 @@ export class RunnerSelectionService {
 			}
 			if (
 				lowercaseLabels.includes("codex") ||
+				lowercaseLabels.includes("codex_todo") ||
+				lowercaseLabels.includes("codex-todo") ||
 				lowercaseLabels.includes("openai")
 			) {
 				return "codex";
@@ -228,7 +230,13 @@ export class RunnerSelectionService {
 			if (lowercaseLabels.includes("gemini")) {
 				return "gemini";
 			}
-			if (lowercaseLabels.includes("claude")) {
+			if (
+				lowercaseLabels.includes("claude") ||
+				lowercaseLabels.includes("cc_todo") ||
+				lowercaseLabels.includes("cc-todo") ||
+				lowercaseLabels.includes("claude_code") ||
+				lowercaseLabels.includes("claude-code")
+			) {
 				return "claude";
 			}
 			return undefined;
